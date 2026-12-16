@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 
+<<<<<<< HEAD
 // VendorCard is now a link to /vendor/:id instead of a button that sets state.
 function VendorCard({ vendor }) {
   return (
@@ -15,8 +16,21 @@ function VendorCard({ vendor }) {
           {vendor.isOpen ? 'Open now' : 'Closed'}
         </span>
       </div>
+=======
+function VendorCard({ vendor }) {
+  return (
+    <Link to={`/vendor/${vendor.id}`} className="card vendor-card">
+      <h3>{vendor.name}</h3>
+      <p className="muted">{vendor.location}</p>
+      <p className="muted">{vendor.openHours}</p>
+      <p>{vendor.isOpen ? 'Open now' : 'Closed'}</p>
+>>>>>>> 8d22b225de9b84a2ea6291d6f87543285b2e548d
     </Link>
   )
 }
 
+<<<<<<< HEAD
 export default VendorCard
+=======
+export default VendorCard
+>>>>>>> 8d22b225de9b84a2ea6291d6f87543285b2e548d
