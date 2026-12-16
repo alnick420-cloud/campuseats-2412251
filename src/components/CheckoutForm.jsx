@@ -2,7 +2,6 @@ import { useState } from 'react'
 
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair']
 
-<<<<<<< HEAD
 // Validation lives in a plain function so it is easy to test and to read.
 function validate(values) {
   const errors = {}
@@ -12,29 +11,11 @@ function validate(values) {
     errors.pickupTime = 'Choose a pickup time.'
   } else if (values.pickupTime < '07:00' || values.pickupTime > '22:00') {
     errors.pickupTime = 'Pickup must be between 7:00 am and 10:00 pm.'
-=======
-// values in, errors object out. Empty object = valid.
-function validate(values) {
-  const errors = {}
-  if (values.name.trim().length < 3) {
-    errors.name = 'Enter your name (at least 3 characters).'
-  }
-  if (!values.mahallah) {
-    errors.mahallah = 'Choose your mahallah.'
-  }
-  if (!values.pickupTime) {
-    errors.pickupTime = 'Choose a pickup time.'
-  } else if (values.pickupTime < '07:00' || values.pickupTime > '22:00') {
-    errors.pickupTime = 'Pickup must be between 07:00 and 22:00.'
->>>>>>> 8d22b225de9b84a2ea6291d6f87543285b2e548d
   }
   return errors
 }
 
-<<<<<<< HEAD
 // A CONTROLLED form: every input's value comes from state, and every change updates state.
-=======
->>>>>>> 8d22b225de9b84a2ea6291d6f87543285b2e548d
 function CheckoutForm({ onPlaceOrder }) {
   const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
@@ -45,11 +26,7 @@ function CheckoutForm({ onPlaceOrder }) {
   }
 
   function handleSubmit(event) {
-<<<<<<< HEAD
     event.preventDefault() // stop the browser reloading the page
-=======
-    event.preventDefault()
->>>>>>> 8d22b225de9b84a2ea6291d6f87543285b2e548d
     const found = validate(values)
     setErrors(found)
     if (Object.keys(found).length === 0) {
@@ -75,17 +52,7 @@ function CheckoutForm({ onPlaceOrder }) {
       {errors.mahallah && <p className="field-error">{errors.mahallah}</p>}
 
       <label htmlFor="pickupTime">Pickup time</label>
-<<<<<<< HEAD
       <input id="pickupTime" name="pickupTime" type="time" value={values.pickupTime} onChange={handleChange} />
-=======
-      <input
-        id="pickupTime"
-        name="pickupTime"
-        type="time"
-        value={values.pickupTime}
-        onChange={handleChange}
-      />
->>>>>>> 8d22b225de9b84a2ea6291d6f87543285b2e548d
       {errors.pickupTime && <p className="field-error">{errors.pickupTime}</p>}
 
       <button type="submit" className="btn">Place order</button>
@@ -93,8 +60,4 @@ function CheckoutForm({ onPlaceOrder }) {
   )
 }
 
-<<<<<<< HEAD
 export default CheckoutForm
-=======
-export default CheckoutForm
->>>>>>> 8d22b225de9b84a2ea6291d6f87543285b2e548d
