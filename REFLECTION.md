@@ -1,15 +1,19 @@
-# Week 1 reflection
+#week 6 reflection
+1. Explain, step by step, what happens from the moment you click 
+Place order until the new order appears on your Orders page. 
+Name the functions in your own code that run, and say why you 
+never call setOrders yourself.
 
-Answer each question in 1–3 sentences, in your own words.
+Section 2 (design); A2 
+evidence
 
-1. What is the difference between building a UI imperatively (plain DOM code) and declaratively (React)?
-Imperative UI with plain DOM code is more direct, meaning you would have to change the codes yourself to change anything in the UI, and you would have to work out how to sync the data with what is shown on the screen yourself. With React, you can just tell React instead what to change, and what the UI would look like for the current data and it will change the DOM code for you.
+2. Why is orders a top-level collection, and why does each order 
+copy vendorName and each item’s name and price instead of 
+storing only IDs?
 
-2. Why must a component name start with a capital letter?
-React will see an element as HTML elements when it sees something that starts with lowercase. For it to see an element as a component, that element needs to start with capital letter.
+2.1 “Why this shape?”
 
-3. What does a fragment <>...</> do, and why not just use a <div>?
-<div> actually adds an extra element to the DOM, which sometimes can break CSS layout. Plus, a fragment can be used to add multiple elements under it just under one root without adding unnecessary elements.
+3. Your personal feature: which Firestore path and fields hold its 
+data, and which line of your code reads it? Paste that line.
 
-4. Name one benefit of splitting the UI into small components.
-It becomes more manageable. You know where everything is, so when you want to change something from a specific component, you can just change the component itself without having to find it in a very long App.jsx file. Plus, having modularity means that if one component is ruined or corrupted for whatever reasons the other components as well as the main class may not be affected.
+Section 3

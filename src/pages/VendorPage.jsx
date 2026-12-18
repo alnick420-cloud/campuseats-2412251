@@ -1,62 +1,67 @@
 import { Link, useParams, useSearchParams } from 'react-router'
-import { useVendors } from '../hooks/useVendors.js'
+import { useVendor } from '../hooks/useVendor.js'
+import { useMenu } from '../hooks/useMenu.js'
 import MenuList from '../components/MenuList.jsx'
+import CategoryFilter from '../components/CategoryFilter.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 
 function VendorPage() {
   const { id } = useParams()
-  const { vendors, loading, error, reload } = useVendors()
   const [searchParams, setSearchParams] = useSearchParams()
 
-  // all hooks above; early returns below
-  if (loading) return <Loading />
-  if (error) return <ErrorMessage message={error} onRetry={reload} />
+  //TODO 2 
+  const { vendor, menu, loading, error } = useVendor(id)
 
-  const vendor = vendors.find((v) => v.id === id)
+  const requested = searchParams.get('cat') ?? 'All'
+  const categories = ['All', ...new Set(menu.map((i) => i.category))]
+  const activeCategory = categories.includes(requested) ? requested: 'All'
+
+  //Week 6 personal feature: a category runs a where() query, meaning 'All' reuses the full live menu
+  const filtered = useMenu(id, activeCategory)
+  const visibleItems = activeCategory === 'All' ? menu : filtered.menu
+
+  if (loading) return <Loading />
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()}/>
   if (!vendor) {
     return (
       <div className="card">
-        <p>Vendor not found.</p>
+        <p>Vendor not found</p>
         <Link to="/">Back to vendors</Link>
       </div>
     )
   }
 
-  const categories = ['All', ...new Set(vendor.menu.map((item) => item.category))]
-
-  // the URL is the source of truth: /vendor/:id?cat=Rice
-  const requested = searchParams.get('cat')
-  const activeCategory = categories.includes(requested) ? requested : 'All'
-
-  const visibleItems =
-    activeCategory === 'All'
-      ? vendor.menu
-      : vendor.menu.filter((item) => item.category === activeCategory)
-
   function handleCategoryClick(category) {
-    if (category === 'All') setSearchParams({})
+    if (category == 'All') setSearchParams({})
     else setSearchParams({ cat: category })
   }
 
+  const items = visibleItems.map((item) => ({ ...item, vendorName: vendor.name }))
+
   return (
     <section>
-      <h2 className="section-title">Menu: {vendor.name}</h2>
+      <p><Link to="/">to All vendors</Link></p>
+      <h2 className="section-title">{vendor.name}</h2>
+      <p className="muted">{vendor.location} . {vendor.openHours}</p>
 
-      <div className="category-bar">
-        {categories.map((category) => (
-          <button
-            key={category}
-            className={`btn ${category === activeCategory ? 'active' : ''}`}
-            onClick={() => handleCategoryClick(category)}
-          >
-            {category}
-          </button>
-        ))}
-      </div>
+      <CategoryFilter
+        categories={categories}
+        activeCategory={activeCategory}
+        onChange={handleCategoryClick}
+      />
 
-      <MenuList items={visibleItems} />
+      {filtered.error && (
+        <ErrorMessage message={filtered.error} onRetry={() => window.location.reload()}/>
+      )}
+
+      {filtered.loading && activeCategory !== 'All' ? (
+        <Loading />
+      ) : (
+        <MenuList items={items}/>
+      )}
     </section>
   )
 }
 
 export default VendorPage
+
