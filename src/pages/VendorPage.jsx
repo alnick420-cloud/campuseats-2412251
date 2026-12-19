@@ -1,6 +1,7 @@
 import { Link, useParams, useSearchParams } from 'react-router'
+import { useMemo } from 'react'
+import { getCategories, filterMenuByCategory } from '../features.js'
 import { useVendor } from '../hooks/useVendor.js'
-import { useMenu } from '../hooks/useMenu.js'
 import MenuList from '../components/MenuList.jsx'
 import CategoryFilter from '../components/CategoryFilter.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
@@ -13,12 +14,13 @@ function VendorPage() {
   const { vendor, menu, loading, error } = useVendor(id)
 
   const requested = searchParams.get('cat') ?? 'All'
-  const categories = ['All', ...new Set(menu.map((i) => i.category))]
+  const categories = useMemo(() => getCategories(menu), [menu])
   const activeCategory = categories.includes(requested) ? requested: 'All'
 
   //Week 6 personal feature: a category runs a where() query, meaning 'All' reuses the full live menu
-  const filtered = useMenu(id, activeCategory)
-  const visibleItems = activeCategory === 'All' ? menu : filtered.menu
+  const visibleItems = useMemo( 
+    () => (activeCategory === 'All' ? menu : filterMenuByCategory(menu, activeCategory)),
+  [menu, activeCategory])
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()}/>
