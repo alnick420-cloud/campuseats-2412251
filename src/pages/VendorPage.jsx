@@ -36,7 +36,11 @@ function VendorPage() {
     else setSearchParams({ cat: category })
   }
 
-  const items = visibleItems.map((item) => ({ ...item, vendorName: vendor.name }))
+  const items = visibleItems.map((item) => ({ 
+    ...item,
+    vendorName: vendor.name,
+    vendorOwnerUid: vendor.ownerUid ?? null,
+  }))
 
   return (
     <section>
