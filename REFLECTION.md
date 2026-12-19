@@ -1,35 +1,33 @@
-#week 6 reflection
-1. Explain, step by step, what happens from the moment you click 
-Place order until the new order appears on your Orders page. 
-Name the functions in your own code that run, and say why you 
-never call setOrders yourself.
+1. Copy one rule from your firestore.rules (the order or the 
+menu rule) and explain it line by line: who is allowed, and which 
+condition stops everyone else.
 
-Section 2 (design); A2 
-evidence
+        match /users/{uid} {   //To match the users with the uid for the profile
+            allow read: if isUser(uid) || isAdmin();  //allow to read user profile if uid matches user's ID or the user is the admin
+            allow create: if isUser(uid) && request.resource.data.role == 'student'; 
+            allow update: if isAdmin() || (isUser(uid) && request.resource.data.role ==
+            resource.data.role);
+            allow delete: if isAdmin();
+        }
 
-2. Why is orders a top-level collection, and why does each order 
-copy vendorName and each item’s name and price instead of 
-storing only IDs?
+3rd line: allow only if the signed in user is creating own document AND the new document sets role to student
+4th line: Admin can change anything, OR if the user is updating own document AND the role field stays the same, meaning
+students cannot become vendor by themselves.
+5th line: Allow only admins to delete profile. Other users cannot delete their own profile document.
 
-Because customer will directly see these collections. This collection is meant to be shown to customers,
-so storing them a IDs would only confuse and push away customers.
 
-3. Your personal feature: which Firestore path and fields hold its 
-data, and which line of your code reads it? Paste that line.
+2. For users, vendors, menu and orders: who can read and who 
+can write each one, according to your rules?
 
-Path: vendors/{vendorId}/menu/{itemId}, field used by the feature: "category"(string). Anyone can filter the food according
-to their set category, clicking "All" will display all food in a vendor. Code that reads it:
-src/services/vendors.js, line 87-98:
+    	WHO CAN READ	                    WHO CAN WRITE
+users	Admin and profile owner         	Admin and profile owner
+vendors	Any users	                         vendor owners
+menu	Any users   	                    vendor owners
+orders	user who ordered, vendor owner	    vendor owner
 
-export function subscribeToMenuByCategory(vendorId, category, onData, onError) {
-    const menuRef = collection(db, 'vendors', vendorId, 'menu')
-    const q = category && category !== 'All'
-        ? query(menuRef, where('category', '==', category))
-        : menuRef
 
-    return onSnapshot(
-        q,
-        (snapshot) => onData(snapshot.docs.map((d) => ({ id: d.id, vendorId, ...d.data() }))),
-        onError,
-    )
-}
+3. Why is hiding the vendor buttons in React not enough to stop a 
+student changing a menu price? What actually stops it?
+
+Anyone can change a menu price even if there is no button using inspect, so hiding the button does not work.
+The rules can stop who can change it based on their userID or the lack of one, even if you are using inspect.
